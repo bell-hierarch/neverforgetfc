@@ -142,7 +142,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offs
   <div id="marker"><span class="p" id="mp"></span><span class="n">NEVER FORGET FC</span><span id="mk"></span></div>
   <canvas id="fx"></canvas>
   <div id="top"><span id="chip"></span></div>
-  <div id="card" class="card" hidden><div id="shirt"></div><div id="prompt"></div><div class="hint">▲ RARER ANSWERS CLIMB HIGHER ▲</div></div>
+  <div id="card" class="card" hidden><div id="shirt"></div><div id="prompt"></div><div id="clock"><i id="bar"></i></div><form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="TYPE A PLAYER..." aria-label="Player name"><button type="submit">ENTER</button></form><div class="hint">▲ RARER ANSWERS CLIMB HIGHER ▲</div></div>
   <div id="said" hidden></div>
   <div id="res" class="card" hidden></div>
   <div id="ban"></div>
@@ -158,10 +158,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offs
 #xi b{flex:none;width:24px;text-align:center;font-weight:400;background:#111;color:#fff;text-shadow:none}
 #xi span{overflow:hidden;text-overflow:ellipsis}
 #xi i.on b{background:var(--y);color:var(--k);outline:2px solid var(--w)}
-#clock{height:10px;background:#222}
+#clock{height:8px;background:#222;margin:10px 0 6px}
 #clock i{display:block;height:100%;width:100%;background:var(--g)}
+/* Answer box sits in the question card, right under the question: yellow field, black text, so it reads as the thing to tap. */
 #f{display:flex;gap:6px}
-#ans{flex:1;min-width:0;background:var(--k);border:2px solid var(--c);padding:3px 8px;color:var(--w);text-transform:uppercase}
+#ans{flex:1;min-width:0;min-height:48px;background:var(--y);border:3px solid var(--w);padding:4px 10px;color:var(--k);font-size:26px;text-transform:uppercase;caret-color:var(--r)}
+#ans::placeholder{color:#0008}
+#f button{min-width:96px;font:28px var(--hero);color:var(--w)}
 #f button,#ftb button{background:#2f8a00;box-shadow:inset 0 2px #7fd04a,inset 0 -2px #164400}
 #chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px}
 #chips button{background:#222;border:1px solid var(--c);color:var(--c);padding:2px 8px}
@@ -187,8 +190,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offs
     <p style="color:var(--y)">READY. PRESS PLAY XI.</p>
   </div>
   <div id="q" hidden>
-    <div id="clock"><i id="bar"></i></div>
-    <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TYPE A PLAYER" aria-label="Player name"><button type="submit">ENTER</button></form>
     <div id="chips"></div>
     <div id="toast" role="status"></div>
     <button id="subo" type="button">SUB OFF (0 PTS)</button>
@@ -444,7 +445,7 @@ function startRound(){
   place();
   $("shirt").innerHTML=`<span>SHIRT #${n} · ${label}</span><span>${S.round+1}/11</span>`;
   $("prompt").textContent=Q[S.round][3];
-  $("ans").value="";toast("");
+  $("ans").value="";toast("");setTimeout(()=>{if(S.phase==="play")$("ans").focus({preventScroll:true})},850);
   const free=POOLS[S.round].filter(e=>!used(e[0])).sort((a,b)=>b[1]-a[1]);
   const mid=free.find(e=>pointsFor(e[1],e[2])===60)||free[Math.floor(free.length/2)];
   const picks=[free[0],mid,free[free.length-1]];
