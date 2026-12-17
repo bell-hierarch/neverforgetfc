@@ -51,8 +51,8 @@ async function postAnswer(request, env) {
   const body = await request.json().catch(() => null);
   const shirt = Number(body?.shirt);
   const text = norm(String(body?.text ?? '').slice(0, 60));
-  const used = Array.isArray(body?.used) ? body.used.map(Number) : [];
-  if (!body?.day || !(shirt >= 1 && shirt <= 11) || !text) return json({ error: 'bad request' }, 400);
+  const used = Array.isArray(body?.used) ? body.used.slice(0, 11).map(Number) : [];
+  if (typeof body?.day !== 'string' || !Number.isInteger(shirt) || shirt < 1 || shirt > 11 || !text) return json({ error: 'bad request' }, 400);
   if (body.day !== (await puzzleDay(env))) return json({ error: 'that day is over' }, 409);
 
   const { results: rows } = await env.DB.prepare(
@@ -61,7 +61,7 @@ async function postAnswer(request, env) {
      WHERE a.day = ? AND a.shirt = ?`).bind(body.day, shirt).all();
 
   // A full name or alias first; otherwise a bare surname goes to the best-known match.
-  let hit = rows.find((r) => near(text, r.key));
+  let hit = rows.find((r) => r.key === text) ?? rows.find((r) => near(text, r.key));
   if (!hit) {
     hit = rows.filter((r) => {
       const w = r.key.split(' ');

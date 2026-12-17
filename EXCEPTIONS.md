@@ -13,4 +13,4 @@ Departures from the [Hierarch platform standard](https://github.com/bell-hierarc
 
 Third-party requests: none. The VT323 font (SIL OFL 1.1) is self-hosted in `site/fonts/`.
 
-Built on the standard path: D1 (`neverforgetfc`: daily puzzles, answers, pick counts) and the `/api/` answer check. Not built yet: Web Analytics. The D1 tables are the game's own, not the standard's clicks, visits and chats tables, since there are no affiliate links or chat.
+Built on the standard path (PROPOSED design, `shared/build-spec.md`): D1 (`neverforgetfc`: daily puzzles, answers, pick counts) and the `/api/` answer check. Not built yet: Web Analytics. The D1 tables are the game's own, not the standard's clicks, visits and chats tables, since there are no affiliate links or chat.

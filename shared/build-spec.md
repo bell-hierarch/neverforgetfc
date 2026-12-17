@@ -44,7 +44,7 @@ Output: `stages/01_data/output/YYYY-MM-DD/players.sqlite` plus `sources.md` and 
 | `club_group` | named group of clubs | group ("big6"), club, from_season, to_season |
 
 - The Big Six is one row set in `club_group`, so every question reads it the same way (OPEN: fixed list or by era, [questionnaire](../setup/questionnaire.md)).
-- Fine positions before 2012-13 (about 1,680 players) are filled by Claude from career notes and marked `position_source = 'inferred'` until a person reviews them. A question that needs a fine position only uses reviewed or sourced rows.
+- Fine positions before 2012-13 (about 1,680 players) are filled from a cited source (each player's Wikipedia article, with the link and date kept), never from memory, and marked `position_source = 'inferred'` until a person reviews them. A question that needs a fine position only uses reviewed or sourced rows.
 - PROPOSED: the pipeline uses Python with `pandas` and `rdata` (as in the trial scripts). Both are new dependencies and need James's OK before they go in a `requirements.txt`.
 
 ## 3. Questions (stage 02)
