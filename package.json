@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "python3 scripts/lint_knowledge.py && wrangler deploy --dry-run --outdir dist"
+    "check": "python3 scripts/lint_knowledge.py && wrangler deploy --dry-run --outdir dist",
+    "smoke": "bash scripts/smoke_api.sh"
   },
   "devDependencies": {
     "wrangler": "4.156.0"

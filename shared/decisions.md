@@ -5,10 +5,12 @@ title: "Decisions log"
 
 # Decisions log
 
-Newest first. Add a line whenever James decides something; update the owning file too. Status: DECIDED rows only. All rows below come from James's handoff brief ([raw](../raw/2026-12-17-handoff-brief.md)).
+Newest first. Add a line whenever James decides something; update the owning file too. Status: DECIDED rows only. Rows come from James's handoff brief ([raw](../raw/2026-12-17-handoff-brief.md)) unless they say otherwise; the hosting and data spine rows are from his project chat messages of 2026-12-17.
 
 | Date | Decision | Owner file |
 | --- | --- | --- |
+| 2026-12-17 | Host on a Cloudflare Worker (workers.dev) first, not the live domain | `_config/stack.md` |
+| 2026-12-17 | Player data spine: epldata to 2011-12, transfermarkt-datasets from 2012-13; FBref for hand spot checks only | `shared/build-spec.md` |
 | 2026-12-17 | A for-fun project, not a commercial one | `CLAUDE.md` |
 | 2026-12-17 | 11 questions a day build an XI; the XI is the WhatsApp share token | `_config/game-design.md` |
 | 2026-12-17 | Direction is up: start 21st below FC Clacton, climb to 1st in the Premier League | `_config/game-design.md` |
