@@ -4,6 +4,7 @@ Update history in [Open Knowledge Format](https://github.com/GoogleCloudPlatform
 
 ## 2026-12-17
 
+* **Setup**: Answer box in the question card. At James's request the clock, answer box and ENTER moved from under the pitch into the question card, right under the question; the field is now big, yellow with black text, and takes focus when the card appears (`_config/look-and-feel.md`).
 * **Setup**: Streets XI hero. At James's request `site/index.html` now opens on "STREETS XI" painted on a striped pitch, the P302 FOOTYTEXT header and cyan strip are removed from home and game, and the share text names Streets XI and streetsxi.com. The club is still Never Forget FC. The rest of the workspace (CLAUDE.md, Worker name, domain) still says Never Forget FC (`_config/look-and-feel.md`).
 * **Setup**: Finer pixel scenes. At James's request the climb scenes (blimp, pie and Bovril, terrier and steward, burger van, tractor, physio) and the Boxing Day sleigh are redrawn at one canvas pixel per character instead of three, same size on screen, with black outlines and more detail.
 * **Setup**: A season in 11 questions. At James's request the weather now follows the month, August to May, with a Boxing Day Easter egg at question 6 (`_config/look-and-feel.md`).

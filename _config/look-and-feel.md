@@ -30,7 +30,7 @@ title: "Look and feel"
 | --- | --- |
 | The world (sea, depth ruler) fills the screen; a progress row of 7 squares sits at the top | The league table fills the stage; the XI fills up on a small pitch under it, each shirt coloured by its tier |
 | Each prompt pops up as a card over the world (fades and rises in with a slight overshoot, about 0.7 s) with a 3-second read beat before the clock | Each question pops up as a Teletext card over the table: blue header bar with shirt and round, white question, cyan hint. The 2.2-second read beat stays |
-| Answer box, clock and submit are docked at the foot | Clock bar, answer box, ENTER and SUB OFF stay docked under the pitch |
+| Answer box, clock and submit are docked at the foot | Clock bar, answer box and ENTER sit in the question card, straight under the question, with a big yellow answer field that takes focus (James, 2026-12-17: the docked box was too hard to see). Hints and SUB OFF stay under the pitch |
 | On submit the card folds away (rises, shrinks, fades, about 0.6 s), the answer flashes up as a chip and the krill sinks past labelled tier lines | The card folds away the same way, the surname flashes up in its tier colour, and Never Forget FC climb the table past clubs and tier banners |
 | A result card names the tier and points, then waits for DESCEND | A result card names the tier, points and share, then waits for NEXT SHIRT (FULL TIME after shirt 11) |
 
