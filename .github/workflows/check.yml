@@ -1,0 +1,33 @@
+name: Check
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: python3 scripts/lint_knowledge.py
+      # Builds the Worker and asset bundle without deploying. Needs no Cloudflare credentials.
+      - run: npx wrangler deploy --dry-run --outdir dist
+      # AI visibility basics (ai-visibility skill in hierarch-skills). Warn-only; a site hidden until launch is skipped.
+      - run: python3 scripts/check_ai_visibility.py site
+      # No Google Fonts: they send visitor IPs to Google (hierarch-knowledge company/venture-rules.md).
+      # grep exits 1 when nothing matches (pass), 0 on a match and 2 on a read error (both fail).
+      - run: "set +e; grep -rlE 'fonts[.](googleapis|gstatic)[.]com' site; test $? -eq 1"
+      # Noindex until James launches (venture-rules.md): only James flips INDEXABLE, and removes this line in that PR.
+      - run: "set +e; grep -n 'INDEXABLE.: .true' wrangler.jsonc; test $? -eq 1"
+  lean-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: pip install --quiet ruff vulture
+      # Lean-code check (lean-changes skill in hierarch-skills). Warn-only: flags PRs over 400 code lines,
+      # rewritten files, copy-pasted blocks and unused or over-complex Python. Never fails the PR.
+      - run: python3 scripts/check_lean_code.py

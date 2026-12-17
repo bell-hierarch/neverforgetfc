@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "hierarch": {
+      "source": { "source": "github", "repo": "bell-hierarch/hierarch-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "hierarch-skills@hierarch": true
+  }
+}
