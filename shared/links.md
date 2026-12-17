@@ -12,7 +12,7 @@ Status: reference list, checked 2026-12-17.
 | Mock-up (Claude artifact) | https://claude.ai/artifact/JEo4114t1LdFdurFZVQ3S6 |
 | Data strategy (Claude Doc) | https://claude.ai/artifact/TLcTgQTycKHxoEkULwEfY8 |
 | Retro game reference board (Claude artifact) | https://claude.ai/artifact/WCzDFm2rQWHWPvSeXNcJBS |
-| Worker, once Workers Builds is connected | https://neverforgetfc.james-bell-420.workers.dev |
+| Worker (live since 2026-12-17, noindex) | https://neverforgetfc.james-bell-420.workers.dev |
 | Hierarch knowledge hub | https://github.com/bell-hierarch/hierarch-knowledge |
 | Hierarch skills | https://github.com/bell-hierarch/hierarch-skills |
 | Sister repo (same structure) | https://github.com/bell-hierarch/proptakes |

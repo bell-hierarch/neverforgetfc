@@ -14,7 +14,7 @@ Status: OPEN. Answer once; the answer then moves into `_config/` and `shared/dec
 
 ## From the build spec (2026-12-17)
 
-7. **Workers Builds.** Connect the repo in the Cloudflare dashboard (steps in `../shared/runbook.md`, Deploys) so `main` is served at neverforgetfc.james-bell-420.workers.dev. It needs your GitHub sign-in, so only you can do it.
+7. ~~Workers Builds.~~ Done 2026-12-17 (James asked; connected through the Cloudflare API): `main` is served at neverforgetfc.james-bell-420.workers.dev.
 8. **Python data libraries.** The player pipeline needs `pandas` and `rdata` (used in the trial). OK to add them as the repo's first Python dependencies?
 9. **Cold-start weight.** Until the Gemini spec arrives, early players score on a fame-based guess weighted as 20 players. Fine as a stand-in?
 

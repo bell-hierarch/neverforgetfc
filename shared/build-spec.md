@@ -100,7 +100,7 @@ Stand-in formula until the Gemini spec is ingested (OPEN): `share = (picks of th
 ## 8. Hosting
 
 - **DECIDED** (James, 2026-12-17): host on a Cloudflare Worker first, not the live domain.
-- Worker `neverforgetfc` on the account's workers.dev subdomain: `https://neverforgetfc.james-bell-420.workers.dev` once deployed. Workers Builds deploys `main`; other branches get preview URLs. noindex everywhere (`INDEXABLE` false).
+- Worker `neverforgetfc` on the account's workers.dev subdomain: `https://neverforgetfc.james-bell-420.workers.dev`, live since 2026-12-17. Workers Builds deploys `main`; other branches get preview URLs. noindex everywhere (`INDEXABLE` false).
 - D1 database `neverforgetfc` (WEUR) was created on 2026-12-17 and has migration 0001 applied; it holds no puzzle yet, so `/api/day` answers 404 until the first real day is loaded.
 - Later: move neverforgetfc.com DNS from Namecheap to Cloudflare, add it as a custom domain, then the launch checklist in [stack.md](../_config/stack.md).
 - Cost: inside the Workers and D1 free tiers at hobby traffic.
