@@ -37,5 +37,5 @@ Gotcha: `compatibility_date` in `wrangler.jsonc` must not be newer than the date
 ## Deploys
 
 - Workers Builds deploys `main` to production and gives every other branch a preview URL. Nothing to run by hand.
-- One-off setup (James, Cloudflare dashboard): Workers & Pages, Create, Import a repository, pick `bell-hierarch/neverforgetfc`, project name `neverforgetfc`, deploy command `npx wrangler deploy`, production branch `main`, turn on builds for other branches.
+- Set up on 2026-12-17 through the Cloudflare API (connector): Worker `neverforgetfc`, repo `bell-hierarch/neverforgetfc`, deploy command `npx wrangler deploy` on `main`, `npx wrangler preview` for other branches, the account's shared build token. Build status and logs: Cloudflare dashboard, Workers & Pages, neverforgetfc, Deployments.
 - noindex stays on until James signs off the launch ([stack.md](../_config/stack.md)).
