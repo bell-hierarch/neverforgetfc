@@ -18,6 +18,7 @@ title: "Look and feel"
 
 - **DECIDED** (James, 2026-12-17): no plain black behind the table; a stadium that gets bigger as you go up the leagues.
 - **PROPOSED** (Claude, 2026-12-17): a pixel ground drawn behind the table (`#bg` in `../site/index.html`), with the table cells slightly see-through. At the bottom it's a park pitch with hedges, two floodlight poles and a small stand. It gains terraces, advertising boards and more pylons, then a roof with roof lights, and becomes a full three-tier bowl with a scoreboard in the Premier League. The crowd is muted so the table stays readable. The weather is still drawn on top.
+- **PROPOSED** (Claude, 2026-12-17, at James's request): on a wide screen the ground fills the whole window; the table, question cards and panel stay in a 520px column in the middle. Phones are unchanged.
 
 ## The question flow
 
