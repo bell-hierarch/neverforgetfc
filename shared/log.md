@@ -4,6 +4,7 @@ Update history in [Open Knowledge Format](https://github.com/GoogleCloudPlatform
 
 ## 2026-12-17
 
+* **Setup**: A season in 11 questions. At James's request the weather now follows the month, August to May, with a Boxing Day Easter egg at question 6 (`_config/look-and-feel.md`).
 * **Setup**: Full-width ground on desktop. At James's request the stadium now fills the window on wide screens, with the game kept in a 520px column (`_config/look-and-feel.md`).
 * **Setup**: Stadium behind the table. At James's request the black behind the table is now a pixel ground that grows from a park pitch to a full bowl as Never Forget FC climb (`_config/look-and-feel.md`).
 * **Setup**: Live look updated. `site/index.html` now matches the mock-up artifact (A3 home, Jersey 15 self-hosted in `site/fonts/`), with question cards that pop up over the table and fold away, a result card with NEXT SHIRT, and the XI filling up on a pitch. Question flow mapped from playing krillion.io (`_config/look-and-feel.md`). Removed a broadcaster-programme reference from the page description. Written by Claude, not checked by the owner.
