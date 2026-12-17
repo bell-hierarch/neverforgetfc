@@ -14,6 +14,11 @@ title: "Look and feel"
 - **DECIDED** (James, 2026-12-17): weather follows the tier. Fog at the bottom, then driving rain, mist, drizzle, and clear starlit skies at the top.
 - Scenes (from the brief): a tractor, the physio, a burger van, a loose terrier and steward, pie and Bovril, and a TV blimp.
 
+## The ground behind the table
+
+- **DECIDED** (James, 2026-12-17): no plain black behind the table; a stadium that gets bigger as you go up the leagues.
+- **PROPOSED** (Claude, 2026-12-17): a pixel ground drawn behind the table (`#bg` in `../site/index.html`), with the table cells slightly see-through. At the bottom it's a park pitch with hedges, two floodlight poles and a small stand. It gains terraces, advertising boards and more pylons, then a roof with roof lights, and becomes a full three-tier bowl with a scoreboard in the Premier League. The crowd is muted so the table stays readable. The weather is still drawn on top.
+
 ## The question flow
 
 **PROPOSED** (Claude, 2026-12-17, after playing the reference game krillion.io at phone width as James asked). What it does, and how ours maps to it:

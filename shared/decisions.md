@@ -9,6 +9,7 @@ Newest first. Add a line whenever James decides something; update the owning fil
 
 | Date | Decision | Owner file |
 | --- | --- | --- |
+| 2026-12-17 | A stadium behind the table that grows as you go up the leagues, not a black background | `_config/look-and-feel.md` |
 | 2026-12-17 | A3 home screen (pitch over a league table); Jersey 15 hero font, VT323 for body and tables | `_config/look-and-feel.md` |
 | 2026-12-17 | Questions pop up over the table and fold away once answered, like the reference daily game; the XI fills up as you play | `_config/look-and-feel.md` |
 | 2026-12-17 | Host on a Cloudflare Worker (workers.dev) first, not the live domain | `_config/stack.md` |

@@ -117,7 +117,9 @@ header span:last-child{color:var(--c)}
 .tr.hit .p,.tr.hit .s{color:var(--k)}
 .rz{height:20px;line-height:20px;text-align:center;color:var(--r);overflow:hidden;white-space:nowrap}
 #marker{position:absolute;left:0;right:0;top:50%;height:26px;line-height:26px;margin-top:-13px;background:#2020ff;color:var(--w);pointer-events:none;display:flex;gap:8px;padding:0 16px;white-space:nowrap}#marker .p{width:2ch;text-align:right}#marker .n{flex:1}#sp{height:26px}
-#fx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#fx,#bg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+/* The table floats over the ground (#bg), so its cells are see-through. */
+.tr .n{background:#ff1f1fb8}.tr .s{background:#555a66b8}.th{background:#c86a1ed9}
 #top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;background:var(--k);white-space:nowrap}#chip{background:var(--y);color:var(--k);padding:1px 8px 1px 16px;overflow:hidden;text-overflow:ellipsis}#mk{background:var(--m);color:var(--k);padding:0 8px}
 #cap{position:absolute;left:0;right:0;bottom:0;background:var(--k);color:var(--y);padding:2px 16px;text-align:center;display:none}
 #ban{position:absolute;left:0;right:0;top:28%;z-index:4;padding:8px 16px;text-align:center;font:34px var(--hero);background:var(--r);color:var(--y);display:none;animation:fl .25s steps(2) infinite}
@@ -139,6 +141,7 @@ header span:last-child{color:var(--c)}
 #next{margin-top:10px;width:100%;min-height:44px;background:var(--k);color:var(--y);font:26px var(--hero)}
 </style>
 <div id="stage">
+  <canvas id="bg"></canvas>
   <div id="table"></div>
   <div id="marker"><span class="p" id="mp"></span><span class="n">NEVER FORGET FC</span><span id="mk"></span></div>
   <canvas id="fx"></canvas>
@@ -345,7 +348,35 @@ async function drop(target){
 
 /* ---------- weather and scenes, drawn over the table ---------- */
 const cv=$("fx"),cx=cv.getContext("2d");
-function size(){cv.width=Math.ceil($("stage").clientWidth/3);cv.height=Math.ceil($("stage").clientHeight/3);place()}
+function size(){bg.width=cv.width=Math.ceil($("stage").clientWidth/3);bg.height=cv.height=Math.ceil($("stage").clientHeight/3);bgRow=-1;place()}
+
+/* ---------- the ground behind the table: a park pitch at the bottom, a full bowl at the top ---------- */
+const bg=$("bg"),bx=bg.getContext("2d");let bgRow=-1;
+const CROWD=[[255,255,255],[255,255,0],[255,0,0],[0,255,255],[255,0,255],[0,0,255]];
+const hash=(x,y)=>((x*73856093^y*19349663)>>>0)%1000/1000;
+function drawBg(){
+  const row=Math.round(cur);if(row===bgRow||!bg.width)return;bgRow=row;
+  const W=bg.width,H=bg.height,p=(181-Math.min(181,Math.max(1,cur)))/180; /* 0 = bottom of the pyramid, 1 = top */
+  const img=bx.createImageData(W,H),d=img.data;
+  const set=(x,y,c)=>{x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255};
+  const hz=Math.round(H*.8),sh=Math.round(H*(.08+.62*p)),top=hz-sh,half=W*(.16+.36*p),tiers=1+Math.floor(p*3.2),tierH=Math.max(3,Math.round(sh/tiers));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let c=y<H*.25?[0,0,24]:[0,0,48];                                    /* night sky */
+    if(y>=hz)c=((y-hz)>>2)%2?[0,88,0]:[0,112,0];                          /* striped pitch */
+    else if(y>=top&&Math.abs(x-W/2)<=half+(hz-y)*p*.7){                   /* the stand, widening into a bowl */
+      if((hz-y)%tierH===0)c=[90,90,90];
+      else if((hz-y)%2&&hash(x,y)<.12+.78*p)c=CROWD[Math.floor(hash(y,x)*6)].map(v=>v*.3+26|0); /* seat rows, muted so the table stays readable */
+      else c=(hz-y)%2?[34,34,42]:[22,22,28];
+    }
+    set(x,y,c);
+  }
+  if(p<.3)for(let x=0;x<W;x++){const t=hz-3-Math.round(3*Math.abs(Math.sin(x*.4))+2*hash(x,1));for(let y=t;y<hz;y++)if(Math.abs(x-W/2)>half+2)set(x,y,[0,60,0])} /* hedges and trees round a park */
+  if(p>=.2)for(let x=0;x<W;x++)set(x,hz-1,x%6<3?[0,0,200]:[0,200,200]);                                                  /* advertising boards */
+  if(p>=.45){const rl=W/2-half-sh*p*.7,rr=W/2+half+sh*p*.7;for(let x=rl;x<=rr;x++){set(x,top-1,[170,170,170]);set(x,top-2,[120,120,120]);if(p>=.6&&(x|0)%4===0)set(x,top-1,[255,255,255])}} /* roof, then roof lights */
+  if(p>=.8){const sx=W/2-8,sy=top-9;for(let y=0;y<6;y++)for(let x=0;x<16;x++)set(sx+x,sy+y,y&&y<5&&x&&x<15&&hash(x,y)>.5?[255,255,0]:[0,0,0])} /* scoreboard */
+  if(p<.6){const n=p<.25?2:4,ph=Math.round(H*(.18+.25*p));for(let k=0;k<n;k++){const x=Math.round(W*(k+.5)/n*.9+W*.05);for(let y=hz-ph;y<hz;y++)set(x,y,[140,140,140]);for(let y=0;y<2;y++)for(let i=-2;i<=2;i++)set(x+i,hz-ph-y,[255,255,200])}} /* floodlight pylons */
+  bx.putImageData(img,0,0);
+}
 new ResizeObserver(size).observe($("stage"));
 const PAL={w:"#fff",y:"#ff0",c:"#0ff",g:"#0f0",m:"#f0f",r:"#f00",b:"#00f",n:"#a60"};
 function px(x,y,w,h,col,a=1){cx.globalAlpha=a;cx.fillStyle=col;cx.fillRect(x|0,y|0,w,h)}
@@ -386,6 +417,7 @@ function drawFx(now){
     if(vig.type==="physio"){const x=L(-20,W+4);spr(SP.man,x,mid-12,3,{y:"c"});spr(SP.manL[fr],x,mid+6);px(x+16,mid+2,6,6,"#fff");px(x+16,mid-1,1,3,"#fff");px(x+21,mid-1,1,3,"#fff")}
   }
   cx.globalAlpha=1;
+  drawBg();
   requestAnimationFrame(drawFx);
 }
 
