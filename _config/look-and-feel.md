@@ -11,7 +11,8 @@ title: "Look and feel"
 ## The table and the climb
 
 - **DECIDED** (James, 2026-12-17): the animation overlays the table. The table fills the screen; weather and pixel scenes are drawn on top of it during the climb. This replaces the spec's separate "ground cam" docked above the table, which felt too like the original Krillion site.
-- **DECIDED** (James, 2026-12-17): weather follows the tier. Fog at the bottom, then driving rain, mist, drizzle, and clear starlit skies at the top.
+- **DECIDED** (James, 2026-12-17, replaces "weather follows the tier"): the 11 questions run through a football season, August (question 1) to May (question 11), and the weather and sky follow the month. Christmas is an Easter egg mid-season.
+- **PROPOSED** (Claude, 2026-12-17): AUG sun, SEP clear, OCT falling leaves at dusk, NOV fog, DEC light snow, BOXING DAY (question 6) snow with fairy lights on the stand and a sleigh over the ground, JAN snow, FEB storm, MAR rain, APR showers, MAY sun. Daylight sky in late summer and May, dusk in autumn and spring, night in midwinter; the pitch goes frosty in December and January. The month shows in the tier chip. The pixel scenes during the climb still follow the tier.
 - Scenes (from the brief): a tractor, the physio, a burger van, a loose terrier and steward, pie and Bovril, and a TV blimp.
 
 ## The ground behind the table

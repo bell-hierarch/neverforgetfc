@@ -21,7 +21,7 @@ Newest first. Add a line whenever James decides something; update the owning fil
 | 2026-12-17 | Era is open; each question sets its own window | `_config/game-design.md` |
 | 2026-12-17 | Questions are constrained (model: right-back, 50+ games, outside the Big Six, 1992 to 1998) | `_config/game-design.md` |
 | 2026-12-17 | The animation overlays the table; no separate ground cam | `_config/look-and-feel.md` |
-| 2026-12-17 | Weather follows the tier: fog at the bottom to starlit skies at the top | `_config/look-and-feel.md` |
+| 2026-12-17 | Weather follows the season: question 1 is August, question 11 is May, Christmas Easter egg mid-season (replaces weather by tier) | `_config/look-and-feel.md` |
 | 2026-12-17 | Teletext is the pinned look | `_config/look-and-feel.md` |
 | 2026-12-17 | No broadcaster or sponsor names, no crests or photos | `_config/naming-and-rights.md` |
 | 2026-12-17 | The Gemini spec's scoring formula, anti-cheat design and tier rotation still stand; its ground cam, descent and 2001 to 2016 limit are superseded | `_config/game-design.md` |
