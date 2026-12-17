@@ -6,7 +6,8 @@ title: "Look and feel"
 # Look and feel
 
 - **DECIDED** (James, 2026-12-17): Teletext is the pinned aesthetic. The earlier Gemini render was judged a bit off; design skills are applied within the Teletext look, never instead of it.
-- **PROPOSED** (from the mock-up): one Teletext page, header "P302 FOOTYTEXT", the eight Teletext colours only (black, white, yellow, cyan, green, magenta, red, blue), the VT323 pixel font for body and tables and Jersey 15 for the hero, date bar, buttons and cards (both self-hosted, SIL OFL 1.1), built for phone width first. **DECIDED** (James, 2026-12-17): the A3 home screen (pitch over a league table) and Jersey 15 as the hero font.
+- **PROPOSED** (from the mock-up): one Teletext page, the eight Teletext colours only (black, white, yellow, cyan, green, magenta, red, blue), the VT323 pixel font for body and tables and Jersey 15 for the hero, date bar, buttons and cards (both self-hosted, SIL OFL 1.1), built for phone width first. **DECIDED** (James, 2026-12-17): the A3 home screen (pitch over a league table) and Jersey 15 as the hero font.
+- **DECIDED** (James, 2026-12-17): the game is called Streets XI; the club you manage stays Never Forget FC. The home hero is "STREETS XI" painted in white line-marking on a striped pitch (option 3 of five), with the date and next-XI clock under it. The "P302 FOOTYTEXT" header row and the cyan strip are gone from home and game; a small "MOCK-UP · SAMPLE DATA" line stays under the hero (hard rule). Share text opens "STREETS XI #01 · NEVER FORGET FC" and links streetsxi.com (not registered yet).
 
 ## The table and the climb
 

@@ -9,6 +9,7 @@ Newest first. Add a line whenever James decides something; update the owning fil
 
 | Date | Decision | Owner file |
 | --- | --- | --- |
+| 2026-12-17 | The game is called Streets XI; the club stays Never Forget FC; hero is the name painted on the pitch; drop the P302 FOOTYTEXT header and cyan strip; share link streetsxi.com | `_config/look-and-feel.md` |
 | 2026-12-17 | A stadium behind the table that grows as you go up the leagues, not a black background | `_config/look-and-feel.md` |
 | 2026-12-17 | A3 home screen (pitch over a league table); Jersey 15 hero font, VT323 for body and tables | `_config/look-and-feel.md` |
 | 2026-12-17 | Questions pop up over the table and fold away once answered, like the reference daily game; the XI fills up as you play | `_config/look-and-feel.md` |
