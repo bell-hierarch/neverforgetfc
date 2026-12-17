@@ -93,7 +93,7 @@ Stand-in formula until the Gemini spec is ingested (OPEN): `share = (picks of th
 
 `../site/index.html` stays one self-contained file (no framework, no build step), Teletext look per [look-and-feel.md](../_config/look-and-feel.md), fonts self-hosted.
 
-- Today it is the mock-up with sample answers inside it, labelled on screen. The claude.ai mock-up artifact is ahead of the repo copy (A3 home, Jersey 15 title font); bring it over, with Jersey 15 self-hosted, as the first step of milestone 3.
+- Today it is the mock-up with sample answers inside it, labelled on screen. Since 2026-12-17 it matches the claude.ai artifact (A3 home, Jersey 15 self-hosted), with question cards that pop up over the table and an XI that fills up as you play ([look-and-feel.md](../_config/look-and-feel.md)).
 - Milestone 3 swaps the in-page `Q` array for `GET /api/day` and the local `findIn` for `POST /api/answer`, and removes every answer and pick rate from the file. Test chips and AUTO XI go, or stay only on preview URLs.
 - The league tables (180 clubs, regional rotation at tiers 6 to 9) are not secret, so they ship as static JSON in `site/`. OPEN: their source and the rotation rule (Gemini spec).
 
@@ -126,7 +126,7 @@ Skills: procedures that only this game uses live in the stage contracts and the 
 | 0 | Architecture slice (this PR) | D1 created, schema applied, API passes `npm run smoke` |
 | 1 | Player database | `players.sqlite` for 1992-93 to 2025-26 with `check.md` pass |
 | 2 | Question bank | 30 checked days scheduled, each question with 30+ answers |
-| 3 | Page on the API | site/ brought up to the artifact, then reads `/api/day`, checks via `/api/answer`, holds no answers; saved progress |
+| 3 | Page on the API | site/ reads `/api/day`, checks via `/api/answer`, holds no answers; saved progress |
 | 4 | Hosting live on workers.dev | Workers Builds connected; first real day loaded; played on a phone |
 | 5 | Polish and launch | open questions answered, tier renamed, domain moved, launch checklist |
 

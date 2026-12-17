@@ -4,26 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Never Forget FC mock-up</title>
-<meta name="claude:search" content="Playable mock-up of Never Forget FC, a daily football trivia game in a Teletext page style. You name an obscure Premier League player for each shirt in a 4-4-2, and the rarer the pick, the further your team, Never Forget FC, climbs a 180-club English league pyramid table. Pixel weather and non-league scenes (pie and Bovril, a loose terrier, a burger van, a tractor) play over the table as it scrolls. Rarity quiz, Pointless-style scoring, sample data.">
+<meta name="claude:search" content="Playable mock-up of Never Forget FC, a daily football trivia game in a Teletext page style. You name an obscure Premier League player for each shirt in a 4-4-2, and the rarer the pick, the further your team, Never Forget FC, climbs a 180-club English league pyramid table. The home screen shows today's empty 4-4-2 on a striped pitch over a red-and-grey league table. Each question pops up over the table, folds away once answered, and the XI fills up on a pitch below. Pixel weather and non-league scenes play over the table as it scrolls. Rarity scoring, sample data.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jersey15-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VT323 is self-hosted (SIL OFL 1.1, fonts/OFL.txt): no Google Fonts link (venture rules). */
+/* Fonts are self-hosted (SIL OFL 1.1: fonts/OFL.txt for VT323, fonts/OFL-jersey15.txt for Jersey 15): no Google Fonts link (venture rules). */
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-/* Layout idea: one Teletext page. The league table fills the screen; the question is a strip at the foot; weather and scenes are drawn on top of the table. */
-:root{--k:#000;--w:#fff;--y:#ff0;--c:#0ff;--g:#0f0;--m:#f0f;--r:#f00;--b:#00f;--font:'VT323','Courier New',ui-monospace,monospace;color-scheme:dark}
+@font-face{font-family:'Jersey 15';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jersey15-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Jersey 15';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jersey15-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Layout idea: one Teletext page. The league table fills the screen; each question pops up over it as a card and folds away once answered; weather and scenes are drawn on top of the table. */
+:root{--k:#000;--w:#fff;--y:#ff0;--c:#0ff;--g:#0f0;--m:#f0f;--r:#f00;--b:#00f;--font:'VT323','Courier New',ui-monospace,monospace;--hero:'Jersey 15','VT323',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--k);color:var(--w);font-family:var(--font);font-size:20px;line-height:1.1}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:var(--b);color:var(--w);padding:4px 10px;text-transform:uppercase}
 button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+[hidden]{display:none!important}
 #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
+
+<style>
+#home{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;text-transform:uppercase;font-size:21px}
+.htop{display:flex;justify-content:space-between;gap:12px;padding:6px 16px;max-width:1240px;margin:0 auto;white-space:nowrap}
+.htop b{font-weight:400;color:var(--y)}.htop span:last-child{color:var(--c)}
+.hstrip{background:var(--c);color:var(--k);font-size:18px;padding:1px 16px}
+.hgrid{max-width:1240px;margin:0 auto;padding:12px 16px 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+#home h3{font:400 30px/1 var(--hero);color:var(--y);margin:0 0 6px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+#home h3 small{font:18px var(--font);color:var(--c)}
+.htag{color:var(--c);margin:4px 0 10px}
+#hero,#hdate,#trio button{font-family:var(--hero);text-transform:uppercase}
+#hero{display:inline-block;background:#e8200c;color:var(--k);font-size:clamp(44px,8vw,64px);line-height:1;padding:4px 14px 0;box-shadow:3px 3px #444;margin-bottom:6px}
+#hdate{display:inline-block;background:#0a3cb4;color:var(--y);border:2px solid var(--w);font-size:26px;line-height:1;padding:2px 10px 0;margin:0 0 8px}
+#hp{position:relative;aspect-ratio:4/3;max-height:420px;border:2px solid #fff;background:repeating-linear-gradient(90deg,#4f8f00 0 24px,#5aa000 24px 48px);overflow:hidden}
+#hp::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #fff}
+#hp::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border:2px solid #fff;border-radius:50%}
+#hp i{position:absolute;z-index:1;transform:translate(-50%,-50%);width:36px;height:28px;line-height:28px;text-align:center;font-style:normal;font-size:22px;background:#111;color:#fff;box-shadow:2px 2px #1e3a00}
+#hp i span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:17px;line-height:18px;white-space:nowrap;color:#fff;text-shadow:1px 1px #000;background:none}
+#hband{display:flex;flex-wrap:wrap;justify-content:space-between;padding:3px 8px;margin-bottom:10px;border:2px solid #fff;border-top:0;background-color:#1f4a00;background-image:repeating-conic-gradient(#173800 0 25%,#2a6000 0 50%);background-size:4px 4px}
+#trio{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px}
+#trio button{background:#2f8a00;color:#fff;box-shadow:inset 0 2px #7fd04a,inset 0 -2px #164400;min-height:44px;font-size:26px}
+#trio #go{min-height:60px;font-size:36px;background:var(--y);color:#c00;box-shadow:inset 0 2px #fff7a0,inset 0 -2px #8a8a00}
+#trio button:last-child{background:#7a0020;box-shadow:inset 0 2px #c04060,inset 0 -2px #400010}
+#kinfo{min-height:20px;margin:6px 0 0;color:var(--c)}
+#htbl{font-size:20px;margin-bottom:6px}
+.hr{display:grid;grid-template-columns:2.4ch minmax(0,1fr) 4ch;gap:3px;margin-top:3px;line-height:24px}
+.hr span:nth-child(1){color:var(--c);text-align:right}
+.hr span:nth-child(2){background:#ff1f1f;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr span:nth-child(3){background:#555a66;text-align:center}
+.hr.me span:nth-child(n+2){background:#2020ff}
+.hl{border-top:2px dashed var(--g);margin:14px 0 6px;position:relative}
+.hl b{position:absolute;right:0;top:-11px;font-weight:400;font-size:16px;background:#000;color:var(--g);padding:0 4px}
+.hl.dn{border-color:var(--r)}.hl.dn b{color:var(--r)}
+.hdiv{display:flex;gap:6px;margin:8px 0 22px}.hdiv button{flex:1;background:#0a3cb4;color:var(--y);min-height:44px}
+#hstat{background:repeating-linear-gradient(90deg,#4f8f00 0 9%,#5aa000 9% 18%);padding:10px;border:2px solid #fff;margin-bottom:22px}
+#hstat .r{display:flex;justify-content:space-between;gap:8px;padding:2px 10px;margin-top:3px;background-color:#0005;background-image:repeating-conic-gradient(#0008 0 25%,#0000 0 50%);background-size:4px 4px}
+#hstat em{font-style:normal;color:var(--y);text-align:right}
+.hhow{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.hhow li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.hhow b{font:400 30px/44px var(--hero);text-align:center;color:#000;height:44px}
+.hhow li:nth-child(1) b{background:var(--y)}.hhow li:nth-child(2) b{background:var(--c)}.hhow li:nth-child(3) b{background:var(--g)}
+</style>
+<section id="home">
+  <div class="htop"><span>P302</span><b>FOOTYTEXT</b><span id="hclk">NEVERFORGETFC</span></div>
+  <div class="hstrip">THE DAILY XI · MOCK-UP · SAMPLE DATA</div>
+  <div class="hgrid">
+    <div>
+      <div id="hero">NEVER FORGET FC</div><br><div id="hdate"></div>
+      <p class="htag">NAME THE PLAYERS NOBODY REMEMBERS. CLIMB THE PYRAMID.</p>
+      <div id="hp" aria-label="Today's 4-4-2"></div>
+      <div id="hband"><span>XI #01 · 4-4-2</span><span id="hfill" style="color:var(--y)">0 / 11</span><span>25 SECS A SHIRT</span></div>
+      <div id="trio"><button id="go">PLAY XI</button><button id="hstats" type="button">STATS</button><button id="hhelp" type="button">HELP</button></div>
+      <p id="kinfo"></p>
+    </div>
+    <div>
+      <h3>THE TABLE <small id="htier"></small></h3>
+      <div id="htbl"></div>
+      <div class="hdiv"><button id="hdn" type="button">- DIV</button><button id="hup" type="button">+ DIV</button></div>
+      <h3>LAST XI</h3>
+      <div id="hstat"></div>
+      <h3>HOW TO PLAY</h3>
+      <ol class="hhow"><li><b>1</b><span>ONE QUESTION PER SHIRT IN A 4-4-2.</span></li><li><b>2</b><span>NAME A PREMIER LEAGUE PLAYER WHO FITS.</span></li><li><b>3</b><span>THE FEWER PEOPLE WHO SAY THEM, THE HIGHER YOU CLIMB.</span></li></ol>
+    </div>
+  </div>
+</section>
 
 <style>
 header{display:flex;gap:8px;justify-content:space-between;padding:4px 16px 2px;white-space:nowrap}
@@ -37,59 +107,77 @@ header span:last-child{color:var(--c)}
 <style>
 #stage{position:relative;flex:1;min-height:150px;overflow:hidden;border-bottom:2px solid var(--b)}
 #table{position:absolute;left:0;right:0;top:0;will-change:transform}
-.th{height:30px;line-height:30px;padding:0 16px;background:var(--b);color:var(--y);white-space:nowrap;overflow:hidden}
+.th{height:30px;line-height:30px;padding:0 16px;background:#c86a1e;color:var(--w);white-space:nowrap;overflow:hidden}
 .tr{height:26px;line-height:26px;padding:0 16px;display:flex;gap:8px;white-space:nowrap}
 .tr .p{width:2ch;text-align:right;color:var(--c)}
-.tr .n{flex:1;overflow:hidden;text-overflow:ellipsis}
-.tr .s{color:var(--g);width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.tr .n{flex:1;overflow:hidden;text-overflow:ellipsis;background:#ff1f1f;padding:0 4px;line-height:22px;margin:2px 0}
+.tr .s{color:var(--w);background:#555a66;width:4ch;text-align:center;font-variant-numeric:tabular-nums;line-height:22px;margin:2px 0}
 .tr .pin{background:var(--m);color:var(--k);padding:0 4px;margin-left:2px}
 .tr.hit{background:var(--c);color:var(--k)}
 .tr.hit .p,.tr.hit .s{color:var(--k)}
 .rz{height:20px;line-height:20px;text-align:center;color:var(--r);overflow:hidden;white-space:nowrap}
-#marker{position:absolute;left:0;right:0;top:50%;height:26px;line-height:26px;margin-top:-13px;background:var(--m);color:var(--k);pointer-events:none;display:flex;gap:8px;padding:0 16px;white-space:nowrap}#marker .p{width:2ch;text-align:right}#marker .n{flex:1}#sp{height:26px}
-
-#fx{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
-#top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;background:var(--k);white-space:nowrap}#chip{background:var(--y);color:var(--k);padding:1px 8px 1px 16px;overflow:hidden;text-overflow:ellipsis}#mk{background:var(--m);color:var(--k);padding:1px 16px 1px 8px}
+#marker{position:absolute;left:0;right:0;top:50%;height:26px;line-height:26px;margin-top:-13px;background:#2020ff;color:var(--w);pointer-events:none;display:flex;gap:8px;padding:0 16px;white-space:nowrap}#marker .p{width:2ch;text-align:right}#marker .n{flex:1}#sp{height:26px}
+#fx,#bg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+/* The table floats over the ground (#bg), so its cells are see-through. */
+.tr .n{background:#ff1f1fb8}.tr .s{background:#555a66b8}.th{background:#c86a1ed9}
+#top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;background:var(--k);white-space:nowrap}#chip{background:var(--y);color:var(--k);padding:1px 8px 1px 16px;overflow:hidden;text-overflow:ellipsis}#mk{background:var(--m);color:var(--k);padding:0 8px}
 #cap{position:absolute;left:0;right:0;bottom:0;background:var(--k);color:var(--y);padding:2px 16px;text-align:center;display:none}
-#ban{position:absolute;left:0;right:0;top:28%;padding:8px 16px;text-align:center;font-size:26px;background:var(--r);color:var(--y);display:none;animation:fl .25s steps(2) infinite}
+#ban{position:absolute;left:0;right:0;top:28%;z-index:4;padding:8px 16px;text-align:center;font:34px var(--hero);background:var(--r);color:var(--y);display:none;animation:fl .25s steps(2) infinite}
 @keyframes fl{50%{background:var(--y);color:var(--r)}}
 #stage.shake{animation:sh .3s steps(3)}
 @keyframes sh{33%{transform:translateX(-5px)}66%{transform:translateX(5px)}}
+/* The question card pops up over the table, then folds away once answered (pattern borrowed from the reference daily dive game). */
+.card{position:absolute;left:12px;right:12px;top:32px;z-index:3;background:var(--k);border:2px solid var(--c);box-shadow:6px 6px 0 #000a;padding:0 12px 10px;animation:cin .55s cubic-bezier(.2,1.5,.4,1) .3s backwards}
+.card.gone{animation:cout .45s ease-in forwards}
+@keyframes cin{0%{opacity:0;transform:translateY(40px) scale(.92)}}
+@keyframes cout{to{opacity:0;transform:translateY(-26px) scale(.9)}}
+#shirt{display:flex;justify-content:space-between;gap:8px;margin:0 -12px 8px;padding:3px 12px 0;background:var(--b);color:var(--y);font:24px/1.1 var(--hero);white-space:nowrap}
+#prompt{font-size:24px;line-height:1.05}
+.card .hint{color:var(--c);font-size:17px;margin-top:8px}
+#said{position:absolute;left:50%;top:30%;z-index:3;transform:translateX(-50%);padding:4px 14px 0;font:34px/1 var(--hero);white-space:nowrap;box-shadow:4px 4px 0 #000a;animation:pop .3s steps(3)}
+@keyframes pop{0%{transform:translateX(-50%) scale(.5)}}
+#res{padding-top:10px;text-align:center;font:30px/1 var(--hero)}
+#res small{display:block;margin-top:4px;font:20px var(--font);color:inherit}
+#next{margin-top:10px;width:100%;min-height:44px;background:var(--k);color:var(--y);font:26px var(--hero)}
 </style>
 <div id="stage">
+  <canvas id="bg"></canvas>
   <div id="table"></div>
   <div id="marker"><span class="p" id="mp"></span><span class="n">NEVER FORGET FC</span><span id="mk"></span></div>
   <canvas id="fx"></canvas>
   <div id="top"><span id="chip"></span></div>
+  <div id="card" class="card" hidden><div id="shirt"></div><div id="prompt"></div><div class="hint">▲ RARER ANSWERS CLIMB HIGHER ▲</div></div>
+  <div id="said" hidden></div>
+  <div id="res" class="card" hidden></div>
   <div id="ban"></div>
   <div id="cap"></div>
 </div>
 
 <style>
 #panel{padding:6px 16px 8px;display:flex;flex-direction:column;gap:6px;max-height:64%;overflow-y:auto}
-#xi{display:flex;gap:3px}
-#xi i{flex:1;height:20px;font-style:normal;text-align:center;line-height:20px;font-size:16px;background:#222;color:#888}
-#xi i.on{outline:2px solid var(--w);color:var(--w)}
-#shirt{color:var(--y)}
-#prompt{color:var(--w);line-height:1}
+/* The XI fills up on a small pitch as you answer: strikers at the top, keeper at the bottom. */
+#xi{display:flex;flex-direction:column;gap:3px;padding:4px 2px;border:2px solid #fff;background:repeating-linear-gradient(90deg,#4f8f00 0 24px,#5aa000 24px 48px)}
+#xi .ln{display:flex;justify-content:space-around;gap:3px}
+#xi i{width:24%;display:flex;gap:4px;align-items:center;justify-content:center;font-style:normal;font-size:16px;line-height:18px;white-space:nowrap;overflow:hidden;text-shadow:1px 1px #000;text-transform:uppercase}
+#xi b{flex:none;width:24px;text-align:center;font-weight:400;background:#111;color:#fff;text-shadow:none}
+#xi span{overflow:hidden;text-overflow:ellipsis}
+#xi i.on b{background:var(--y);color:var(--k);outline:2px solid var(--w)}
 #clock{height:10px;background:#222}
 #clock i{display:block;height:100%;width:100%;background:var(--g)}
 #f{display:flex;gap:6px}
 #ans{flex:1;min-width:0;background:var(--k);border:2px solid var(--c);padding:3px 8px;color:var(--w);text-transform:uppercase}
+#f button,#ftb button{background:#2f8a00;box-shadow:inset 0 2px #7fd04a,inset 0 -2px #164400}
 #chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px}
 #chips button{background:#222;border:1px solid var(--c);color:var(--c);padding:2px 8px}
 #toast{min-height:22px;color:var(--y)}
 #subo{background:var(--k);color:var(--r);border:1px solid var(--r);align-self:flex-start;font-size:17px}
-#res{font-size:24px;text-align:center;padding:4px 0}
-#res small{display:block;font-size:19px;color:var(--w)}
 #kick p{margin:0 0 6px}
-#kick .big{font-size:24px;background:var(--g);color:var(--k);width:100%;padding:8px}
 .t10{background:var(--w)!important;color:var(--k)!important}.t15{background:var(--c)!important;color:var(--k)!important}
 .t30{background:var(--g)!important;color:var(--k)!important}.t60{background:var(--y)!important;color:var(--k)!important}
 .t85{background:var(--m)!important;color:var(--k)!important}.t100{background:var(--r)!important;color:var(--y)!important}
 .t0{background:#400!important;color:var(--r)!important}
-#ft h2{margin:0;font-weight:400;font-size:22px;color:var(--y)}
-#pitch{margin:6px 0;padding:6px 0;background:repeating-linear-gradient(#030 0 34px,#020 34px 68px);display:flex;flex-direction:column;gap:6px}
+#ft h2{margin:0;font:400 30px var(--hero);color:var(--y)}
+#pitch{margin:6px 0;padding:6px 0;background:repeating-linear-gradient(90deg,#4f8f00 0 24px,#5aa000 24px 48px);display:flex;flex-direction:column;gap:6px}
 #pitch .ln{display:flex;justify-content:space-around}
 #pitch .pl{width:24%;text-align:center;font-size:16px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pitch .pl b{display:inline-block;width:30px;height:24px;line-height:24px;font-weight:400;font-size:18px}
@@ -98,21 +186,17 @@ header span:last-child{color:var(--c)}
 #share{white-space:pre-wrap;border:1px dashed var(--c);padding:6px;margin:6px 0;font-size:17px;display:none}
 </style>
 <section id="panel">
-  <div id="xi"></div>
+  <div id="xi" aria-label="Your XI so far"></div>
   <div id="kick">
-    <p><span style="color:var(--y)">NEVER FORGET FC.</span> Name a Premier League player for each shirt. The fewer people who would say them, the higher Never Forget FC climb up the pyramid.</p>
-    <button class="big" id="go">KICK OFF</button>
+    <p style="color:var(--y)">READY. PRESS PLAY XI.</p>
   </div>
   <div id="q" hidden>
-    <div id="shirt"></div>
-    <div id="prompt"></div>
     <div id="clock"><i id="bar"></i></div>
     <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="TYPE A PLAYER" aria-label="Player name"><button type="submit">ENTER</button></form>
     <div id="chips"></div>
-    <div id="toast"></div>
+    <div id="toast" role="status"></div>
     <button id="subo" type="button">SUB OFF (0 PTS)</button>
   </div>
-  <div id="res" hidden></div>
   <div id="ft" hidden></div>
 </section>
 
@@ -184,6 +268,7 @@ function findIn(pool,q){
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let S={dir:"up",round:0,picks:[],total:0,phase:"idle",sound:true};
 let cur=181, gap=0, ac=null, deadline=0, clockT=0, vig=null;
@@ -191,6 +276,8 @@ const rowFor=t=>{const d=Math.round(t/1100*180);return S.dir==="down"?1+d:181-d}
 const tierOf=r=>Math.min(9,Math.max(1,Math.ceil(r/20)));
 const stageOf=r=>[1,1,2,2,3,3,4,4,5][tierOf(Math.round(r))-1];
 const ord=n=>n+(n%10===1&&n!==11?"ST":n%10===2&&n!==12?"ND":n%10===3&&n!==13?"RD":"TH");
+const pickOf=n=>S.picks.find(p=>p&&p.n===n);
+const surname=p=>p.name?p.name.split(" ").slice(-1)[0]:"DNP";
 
 /* ---------- table ---------- */
 const Y=[0]; /* centre y of each row, 1-based */
@@ -261,7 +348,35 @@ async function drop(target){
 
 /* ---------- weather and scenes, drawn over the table ---------- */
 const cv=$("fx"),cx=cv.getContext("2d");
-function size(){cv.width=Math.ceil($("stage").clientWidth/3);cv.height=Math.ceil($("stage").clientHeight/3);place()}
+function size(){bg.width=cv.width=Math.ceil($("stage").clientWidth/3);bg.height=cv.height=Math.ceil($("stage").clientHeight/3);bgRow=-1;place()}
+
+/* ---------- the ground behind the table: a park pitch at the bottom, a full bowl at the top ---------- */
+const bg=$("bg"),bx=bg.getContext("2d");let bgRow=-1;
+const CROWD=[[255,255,255],[255,255,0],[255,0,0],[0,255,255],[255,0,255],[0,0,255]];
+const hash=(x,y)=>((x*73856093^y*19349663)>>>0)%1000/1000;
+function drawBg(){
+  const row=Math.round(cur);if(row===bgRow||!bg.width)return;bgRow=row;
+  const W=bg.width,H=bg.height,p=(181-Math.min(181,Math.max(1,cur)))/180; /* 0 = bottom of the pyramid, 1 = top */
+  const img=bx.createImageData(W,H),d=img.data;
+  const set=(x,y,c)=>{x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255};
+  const hz=Math.round(H*.8),sh=Math.round(H*(.08+.62*p)),top=hz-sh,half=W*(.16+.36*p),tiers=1+Math.floor(p*3.2),tierH=Math.max(3,Math.round(sh/tiers));
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let c=y<H*.25?[0,0,24]:[0,0,48];                                    /* night sky */
+    if(y>=hz)c=((y-hz)>>2)%2?[0,88,0]:[0,112,0];                          /* striped pitch */
+    else if(y>=top&&Math.abs(x-W/2)<=half+(hz-y)*p*.7){                   /* the stand, widening into a bowl */
+      if((hz-y)%tierH===0)c=[90,90,90];
+      else if((hz-y)%2&&hash(x,y)<.12+.78*p)c=CROWD[Math.floor(hash(y,x)*6)].map(v=>v*.3+26|0); /* seat rows, muted so the table stays readable */
+      else c=(hz-y)%2?[34,34,42]:[22,22,28];
+    }
+    set(x,y,c);
+  }
+  if(p<.3)for(let x=0;x<W;x++){const t=hz-3-Math.round(3*Math.abs(Math.sin(x*.4))+2*hash(x,1));for(let y=t;y<hz;y++)if(Math.abs(x-W/2)>half+2)set(x,y,[0,60,0])} /* hedges and trees round a park */
+  if(p>=.2)for(let x=0;x<W;x++)set(x,hz-1,x%6<3?[0,0,200]:[0,200,200]);                                                  /* advertising boards */
+  if(p>=.45){const rl=W/2-half-sh*p*.7,rr=W/2+half+sh*p*.7;for(let x=rl;x<=rr;x++){set(x,top-1,[170,170,170]);set(x,top-2,[120,120,120]);if(p>=.6&&(x|0)%4===0)set(x,top-1,[255,255,255])}} /* roof, then roof lights */
+  if(p>=.8){const sx=W/2-8,sy=top-9;for(let y=0;y<6;y++)for(let x=0;x<16;x++)set(sx+x,sy+y,y&&y<5&&x&&x<15&&hash(x,y)>.5?[255,255,0]:[0,0,0])} /* scoreboard */
+  if(p<.6){const n=p<.25?2:4,ph=Math.round(H*(.18+.25*p));for(let k=0;k<n;k++){const x=Math.round(W*(k+.5)/n*.9+W*.05);for(let y=hz-ph;y<hz;y++)set(x,y,[140,140,140]);for(let y=0;y<2;y++)for(let i=-2;i<=2;i++)set(x+i,hz-ph-y,[255,255,200])}} /* floodlight pylons */
+  bx.putImageData(img,0,0);
+}
 new ResizeObserver(size).observe($("stage"));
 const PAL={w:"#fff",y:"#ff0",c:"#0ff",g:"#0f0",m:"#f0f",r:"#f00",b:"#00f",n:"#a60"};
 function px(x,y,w,h,col,a=1){cx.globalAlpha=a;cx.fillStyle=col;cx.fillRect(x|0,y|0,w,h)}
@@ -302,19 +417,25 @@ function drawFx(now){
     if(vig.type==="physio"){const x=L(-20,W+4);spr(SP.man,x,mid-12,3,{y:"c"});spr(SP.manL[fr],x,mid+6);px(x+16,mid+2,6,6,"#fff");px(x+16,mid-1,1,3,"#fff");px(x+21,mid-1,1,3,"#fff")}
   }
   cx.globalAlpha=1;
+  drawBg();
   requestAnimationFrame(drawFx);
 }
 
 /* ---------- rounds ---------- */
-function show(id){["kick","q","res","ft"].forEach(x=>$(x).hidden=x!==id)}
-function drawXI(){$("xi").innerHTML=SLOTS.map((s,i)=>{const p=S.picks[i];return `<i class="${p?"t"+p.pts:""}${i===S.round&&S.phase==="play"?" on":""}">${s[0]}</i>`}).join("")}
+const LINES=[[9,10],[11,4,8,7],[3,6,5,2],[1]];
+function show(id){["kick","q","ft"].forEach(x=>$(x).hidden=x!==id);$("xi").hidden=id==="ft"}
+function drawXI(){
+  const on=S.phase==="play"?SLOTS[S.round][0]:0;
+  $("xi").innerHTML=LINES.map(l=>`<div class="ln">${l.map(n=>{const p=pickOf(n);return `<i${n===on?' class="on"':""}><b class="${p?"t"+p.pts:""}">${n}</b><span>${p?esc(surname(p)):""}</span></i>`}).join("")}</div>`).join("");
+}
 function toast(m,col="var(--y)"){const t=$("toast");t.style.color=col;t.textContent=m}
 function used(n){return S.picks.some(p=>p&&p.name===n)}
 function startRound(){
   if(S.round>=11)return fullTime();
   S.phase="play";show("q");drawXI();
-  const [n,pos,label]=SLOTS[S.round];
-  $("shirt").textContent=`NEVER FORGET FC · SHIRT #${n} · ${label}`;
+  const [n,,label]=SLOTS[S.round];
+  const c=$("card");c.classList.remove("gone");c.style.animation="none";void c.offsetWidth;c.style.animation="";c.hidden=false;
+  $("shirt").innerHTML=`<span>SHIRT #${n} · ${label}</span><span>${S.round+1}/11</span>`;
   $("prompt").textContent=Q[S.round][3];
   $("ans").value="";toast("");
   const free=POOLS[S.round].filter(e=>!used(e[0])).sort((a,b)=>b[1]-a[1]);
@@ -339,21 +460,26 @@ function submit(text){
   toast("NOT IN THE MOCK-UP'S SAMPLE LIST. TRY A CHIP");
   $("ans").value="";
 }
+/* Answer: the card folds away, your pick flashes up, the table climbs, then the result card waits for NEXT SHIRT. */
 async function score(e){
   if(S.phase!=="play")return;clearInterval(clockT);
-  const pts=e?pointsFor(e[1],e[2]):0;
-  S.picks[S.round]={n:SLOTS[S.round][0],name:e?e[0]:null,pct:e?e[1]:null,pts};
-  S.total+=pts;S.phase="drop";drawXI();
-  const r=$("res");r.className="t"+pts;
-  r.innerHTML=e?`+${pts} ${TIERNAME[pts]}<small>${e[0]} · ${e[1]}% said it</small>`:`SUBBED OFF<small>0 pts · no movement</small>`;
-  show("res");if(document.activeElement)document.activeElement.blur();
+  const pts=e?pointsFor(e[1],e[2]):0,p={n:SLOTS[S.round][0],name:e?e[0]:null,pct:e?e[1]:null,pts};
+  S.picks[S.round]=p;S.total+=pts;S.phase="drop";
+  show("none");drawXI();if(document.activeElement)document.activeElement.blur();
+  $("card").classList.add("gone");
+  const said=$("said");said.className="t"+pts;said.textContent=e?`"${surname(p).toUpperCase()}" ▲`:"SUBBED OFF";said.hidden=false;
   beep(e?660:160,.15);
-  await wait(500);
+  await wait(450);$("card").hidden=true;
   await drop(rowFor(S.total));
-  const row=$("r"+Math.round(cur));if(row&&e&&!row.querySelector(".pin"))row.insertAdjacentHTML("beforeend",`<span class="pin">#${SLOTS[S.round][0]}</span>`);
+  said.hidden=true;
+  const row=$("r"+Math.round(cur));if(row&&e&&!row.querySelector(".pin"))row.insertAdjacentHTML("beforeend",`<span class="pin">#${p.n}</span>`);
   S.round++;
-  if(auto&&S.round<11)return autoPick();
-  auto=false;startRound();
+  if(auto)return S.round<11?autoPick():(auto=false,startRound());
+  S.phase="res";
+  const r=$("res");r.className="card t"+pts;
+  r.innerHTML=(e?`+${pts} ${TIERNAME[pts]}<small>${esc(e[0])} · ${e[1]}% said it</small>`:`SUBBED OFF<small>0 pts · no movement</small>`)+`<button id="next" type="button">${S.round<11?"NEXT SHIRT ▶":"FULL TIME ▶"}</button>`;
+  r.hidden=false;
+  $("next").onclick=()=>{r.hidden=true;startRound()};$("next").focus();
 }
 let auto=false;
 function autoPick(){S.phase="play";const free=POOLS[S.round].filter(e=>!used(e[0])).sort((a,b)=>a[1]-b[1]);score(free[0])}
@@ -361,45 +487,71 @@ function autoPick(){S.phase="play";const free=POOLS[S.round].filter(e=>!used(e[0
 /* ---------- full time ---------- */
 function standing(){const r=Math.round(cur),t=tierOf(r),pos=r-(t-1)*20,c=TIERS[t-1].clubs;return {pos,div:TIERS[t-1].name,t,rel:pos<=20?"ONE PLACE ABOVE "+c[pos-1]:"BOTTOM, BELOW "+c[19]}}
 function shareText(){
-  const by=n=>S.picks.find(p=>p.n===n),e=n=>EMOJI[by(n).pts],s=standing();
+  const e=n=>EMOJI[pickOf(n).pts],s=standing();
   const best=S.picks.filter(p=>p.name).sort((a,b)=>a.pct-b.pct)[0];
   return `P302 NEVER FORGET FC #01 📺⚽\n      ${e(9)} ${e(10)}\n  ${e(11)} ${e(4)} ${e(8)} ${e(7)}\n  ${e(3)} ${e(6)} ${e(5)} ${e(2)}\n      ${e(1)}\n`+(best?`MOTM (C): ${best.name} (${best.pct}%)\n`:"")+`${S.dir==="down"?"DEPTH":"CLIMB"}: ${S.total} pts -> ${ord(s.pos).toLowerCase()} ${s.div}\n${s.rel.replace("ONE PLACE ABOVE","One place above").replace("BOTTOM, BELOW","Bottom, below")} 🥧☕\nneverforgetfc.com`;
 }
 function fullTime(){
   S.phase="done";auto=false;drawXI();
   const s=standing(),best=S.picks.filter(p=>p.name).sort((a,b)=>a.pct-b.pct)[0];
-  const pl=n=>{const p=S.picks.find(x=>x.n===n);const sur=p.name?p.name.split(" ").slice(-1)[0]:"DNP";return `<div class="pl"><b class="t${p.pts}">${n}</b><br>${sur}${best&&p===best?" <em>(C)</em>":""}</div>`};
+  try{localStorage.setItem("nffc-last",JSON.stringify({filled:S.picks.filter(p=>p.name).length,rare:best?best.name+" "+best.pct+"%":"NONE",pts:S.total,fin:ord(s.pos)+" · TIER "+s.t}))}catch(e){}
+  const pl=n=>{const p=pickOf(n);return `<div class="pl"><b class="t${p.pts}">${n}</b><br>${esc(surname(p))}${best&&p===best?" <em>(C)</em>":""}</div>`};
   const ln=a=>`<div class="ln">${a.map(pl).join("")}</div>`;
   $("ft").innerHTML=`<h2>FULL TIME · ${S.total.toLocaleString("en-GB")} / 1,100 PTS</h2><div>${ord(s.pos)} · ${s.div} (TIER ${s.t}) · ${s.rel.toUpperCase()}</div>
-  <div id="pitch">${ln([9,10])}${ln([11,4,8,7])}${ln([3,6,5,2])}${ln([1])}</div>
-  <div id="ftb"><button id="rep">REPLAY THE ${S.dir==="down"?"DROP":"CLIMB"}</button><button id="cp">COPY SHARE TEXT</button></div><div id="share"></div>`;
+  <div id="pitch">${LINES.map(ln).join("")}</div>
+  <div id="ftb"><button id="rep">REPLAY THE ${S.dir==="down"?"DROP":"CLIMB"}</button><button id="cp">COPY SHARE TEXT</button><button id="hm">HOME</button></div><div id="share"></div>`;
   show("ft");
   $("rep").onclick=async()=>{if(S.phase!=="done")return;const end=Math.round(cur);cur=S.dir==="down"?1:181;place();$("panel").style.display="none";S.phase="replay";await wait(400);await drop(end);S.phase="done";$("panel").style.display=""};
+  $("hm").onclick=()=>home(true);
   $("cp").onclick=()=>{const tx=shareText(),sh=$("share");sh.textContent=tx;sh.style.display="block";try{navigator.clipboard.writeText(tx).then(()=>$("cp").textContent="COPIED",()=>{})}catch(e){}};
 }
 
 /* ---------- controls ---------- */
-function reset(){clearInterval(clockT);auto=false;vig=null;$("cap").style.display="none";S.round=0;S.picks=[];S.total=0;S.phase="idle";document.querySelectorAll(".pin").forEach(p=>p.remove());cur=rowFor(0);place();drawXI();show("kick");$("b1").textContent=S.dir==="down"?"DROP ▼":"CLIMB ▲"}
+const busy=()=>["drop","replay"].includes(S.phase);
+function reset(){clearInterval(clockT);auto=false;vig=null;$("cap").style.display="none";["card","said","res"].forEach(x=>$(x).hidden=true);S.round=0;S.picks=[];S.total=0;S.phase="idle";document.querySelectorAll(".pin").forEach(p=>p.remove());cur=rowFor(0);place();drawXI();show("kick");home(true);$("b1").textContent=S.dir==="down"?"DROP ▼":"CLIMB ▲"}
 function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}
-$("go").onclick=()=>{audio();startRound()};
+$("go").onclick=()=>{audio();if(S.phase==="done")reset();home(false);if(S.phase!=="res")startRound()};
 $("f").addEventListener("submit",e=>{e.preventDefault();submit($("ans").value)});
 $("chips").addEventListener("click",e=>{const n=e.target.dataset&&e.target.dataset.n;if(n)submit(n)});
 $("subo").onclick=()=>score(null);
-$("b1").onclick=()=>{if(S.phase==="drop"||S.phase==="replay")return;S.dir=S.dir==="down"?"up":"down";reset()};
+$("b1").onclick=()=>{if(busy())return;S.dir=S.dir==="down"?"up":"down";reset()};
 $("b2").onclick=()=>{S.sound=!S.sound;audio();$("b2").textContent=S.sound?"SOUND ON":"SOUND OFF"};
-$("b3").onclick=()=>{if(S.phase==="drop"||S.phase==="replay")return;audio();reset();auto=true;autoPick()};
-$("b4").onclick=()=>{if(S.phase==="drop"||S.phase==="replay")return;reset()};
+$("b3").onclick=()=>{if(busy())return;audio();reset();home(false);auto=true;autoPick()};
+$("b4").onclick=()=>{if(busy())return;reset()};
 
-/* ---------- boot, and keep the game across a page update ---------- */
-function start(d){
-  if(d&&d.picks&&d.picks.length){S.dir=d.dir||"up";S.picks=d.picks;S.total=d.total|0;S.round=d.picks.length}
-  $("b1").textContent=S.dir==="down"?"DROP ▼":"CLIMB ▲";
-  cur=rowFor(S.total);size();drawXI();requestAnimationFrame(drawFx);
-  if(S.picks.length)startRound();
+/* ---------- homepage pitch (option A3): today's XI fills in as you play ---------- */
+let hTier=0;
+function homeTable(){
+  const r=Math.round(cur),myT=tierOf(r),t=hTier||myT,pos=Math.min(21,r-(myT-1)*20);
+  $("htier").textContent="TIER "+t+" · "+TIERS[t-1].name;
+  const rows=TIERS[t-1].clubs.map((c,i)=>({n:c,s:$("r"+((t-1)*20+i+1)).querySelector(".s").textContent}));
+  let me=-1;if(t===myT){me=pos-1;rows.splice(me,0,{n:"NEVER FORGET FC",s:"--",me:1})}
+  const a=Math.max(0,Math.min(rows.length-6,(me<0?0:me)-2));let h="";
+  rows.slice(a,a+6).forEach((x,k)=>{const p=a+k+1;if(p===19)h+='<div class="hl dn"><b>RELEGATION</b></div>';h+=`<div class="hr${x.me?" me":""}"><span>${p}</span><span>${esc(x.n)}</span><span>${esc(x.s)}</span></div>`;if(p===1&&t>1)h+='<div class="hl"><b>PROMOTION</b></div>'});
+  $("htbl").innerHTML=h;
 }
-const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({dir:S.dir,picks:S.picks.filter(Boolean),total:S.total}));
-hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
+function homeStats(){
+  let L=null;try{L=JSON.parse(localStorage.getItem("nffc-last"))}catch(e){}
+  const rows=L?[["SHIRTS FILLED",L.filled+" / 11"],["RAREST PICK",L.rare],["POINTS",L.pts],["FINISHED",L.fin]]:[["NO XI PLAYED YET","--"]];
+  $("hstat").innerHTML='<div style="text-align:center;letter-spacing:.3em;color:var(--y)">MATCH STATS</div>'+rows.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><em>${esc(v)}</em></div>`).join("");
+}
+const HP={1:[50,88],2:[85,64],5:[62,68],6:[38,68],3:[15,64],7:[85,38],4:[62,42],8:[38,42],11:[15,38],9:[62,14],10:[38,14]};
+function homePitch(){
+  $("hp").innerHTML=Object.entries(HP).map(([n,[x,y]])=>{const p=pickOf(+n);return `<i class="${p?"t"+p.pts:""}" style="left:${x}%;top:${y}%">${n}${p?`<span>${esc(surname(p))}</span>`:""}</i>`}).join("");
+  $("hfill").textContent=S.picks.filter(Boolean).length+" / 11";
+  $("go").textContent=S.phase==="done"?"PLAY AGAIN":S.picks.length?"CARRY ON":"PLAY XI";
+}
+function home(on){$("home").hidden=!on;if(on){hTier=0;homeTable();homeStats();homePitch()}}
+$("hdn").onclick=()=>{hTier=Math.min(9,(hTier||tierOf(Math.round(cur)))+1);homeTable()};
+$("hup").onclick=()=>{hTier=Math.max(1,(hTier||tierOf(Math.round(cur)))-1);homeTable()};
+{const hc=()=>{const t=new Date(),m=new Date(t);m.setHours(24,0,0,0);const r=m-t;$("hclk").textContent="NEXT XI "+String(Math.floor(r/36e5)).padStart(2,"0")+":"+String(Math.floor(r/6e4)%60).padStart(2,"0")};hc();setInterval(hc,30000)}
+{const d=new Date(),n=d.getDate();$("hdate").textContent=d.toLocaleDateString("en-GB",{weekday:"long"})+" "+ord(n)+" "+d.toLocaleDateString("en-GB",{month:"long"})}
+$("hhelp").onclick=()=>{$("kinfo").textContent="NAME A PREMIER LEAGUE PLAYER FOR EACH SHIRT. THE FEWER PEOPLE WHO WOULD SAY THEM, THE HIGHER NEVER FORGET FC CLIMB."};
+$("hstats").onclick=()=>{$("kinfo").textContent="STATS ARRIVE AFTER YOUR FIRST XI. 0 PLAYED, 0 STREAK."};
+
+/* ---------- boot ---------- */
+$("b1").textContent=S.dir==="down"?"DROP ▼":"CLIMB ▲";
+cur=rowFor(S.total);size();drawXI();requestAnimationFrame(drawFx);home(true);
 </script>
 </body>
 </html>
