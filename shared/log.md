@@ -1,0 +1,8 @@
+# Log
+
+Update history in [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md): newest date first, one bullet per operation, `* **Ingest|Query|Lint|Setup**: title. What changed.` Add new entries at the top of their date.
+
+## 2026-12-17
+
+* **Ingest**: Handoff brief and mock-up. Saved James's handoff brief and the mock-up HTML to `raw/` unchanged. Decisions went to `shared/decisions.md`, `_config/game-design.md`, `_config/look-and-feel.md` and `_config/naming-and-rights.md`; the still-to-build list to `shared/roadmap.md`; open questions to `setup/questionnaire.md`. The mock-up was copied to `site/index.html` with VT323 self-hosted instead of linked from Google Fonts, and a noindex tag. Written by Claude, not checked by the owner.
+* **Setup**: Workspace created. ICM structure copied from PropTakes (stages, `_config/`, `shared/`, `raw/`, lint, check and ai-review workflows, copies of the hierarch-skills scripts), Hierarch skills plugin enabled, noindex Worker added. No affiliate links (`EXCEPTIONS.md`).

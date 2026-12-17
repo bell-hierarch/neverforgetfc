@@ -1,0 +1,22 @@
+---
+type: Decision log
+title: "Decisions log"
+---
+
+# Decisions log
+
+Newest first. Add a line whenever James decides something; update the owning file too. Status: DECIDED rows only. All rows below come from James's handoff brief ([raw](../raw/2026-12-17-handoff-brief.md)).
+
+| Date | Decision | Owner file |
+| --- | --- | --- |
+| 2026-12-17 | A for-fun project, not a commercial one | `CLAUDE.md` |
+| 2026-12-17 | 11 questions a day build an XI; the XI is the WhatsApp share token | `_config/game-design.md` |
+| 2026-12-17 | Direction is up: start 21st below FC Clacton, climb to 1st in the Premier League | `_config/game-design.md` |
+| 2026-12-17 | Never Forget FC is a real row; clubs it passes drop a place | `_config/game-design.md` |
+| 2026-12-17 | Era is open; each question sets its own window | `_config/game-design.md` |
+| 2026-12-17 | Questions are constrained (model: right-back, 50+ games, outside the Big Six, 1992 to 1998) | `_config/game-design.md` |
+| 2026-12-17 | The animation overlays the table; no separate ground cam | `_config/look-and-feel.md` |
+| 2026-12-17 | Weather follows the tier: fog at the bottom to starlit skies at the top | `_config/look-and-feel.md` |
+| 2026-12-17 | Teletext is the pinned look | `_config/look-and-feel.md` |
+| 2026-12-17 | No broadcaster or sponsor names, no crests or photos | `_config/naming-and-rights.md` |
+| 2026-12-17 | The Gemini spec's scoring formula, anti-cheat design and tier rotation still stand; its ground cam, descent and 2001 to 2016 limit are superseded | `_config/game-design.md` |

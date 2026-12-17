@@ -1,0 +1,35 @@
+name: ai-review
+# Advisory second-opinion review by an outside model (scripts/ai_review.py, copied from hierarch-skills).
+# Never blocks a merge. Runs when a PR opens or leaves draft, and again when
+# the `ai-review` label is added. Fork PRs and bot PRs are skipped.
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, labeled]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ai-review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/ai_review.py scripts/pre-merge-review.md
+        env:
+          REVIEW_API_KEY: ${{ secrets.OPEN_API_KEY }}
+          # To switch to Gemini: set REVIEW_API_URL to
+          # https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+          # and REVIEW_MODEL to a Gemini model, and store a Gemini key under that secret name.
+          REVIEW_MODEL: gpt-6.1-terra
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

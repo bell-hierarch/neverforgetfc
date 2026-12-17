@@ -1,0 +1,47 @@
+# Weekly: delete branches whose PR merged and that have had no commits since.
+# GitHub can restore any of these from the PR page. Part of the repo-pruning skill (hierarch-skills).
+name: prune-merged-branches
+on:
+  schedule:
+    - cron: '17 18 * * 0'   # Sundays 18:17 UTC, before the pruning report
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Delete merged branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ vars.PRUNE_DRY_RUN }}
+          MAX: 100   # deletions per run
+        run: |
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          merged=$(gh api "repos/$REPO/pulls?state=closed&per_page=100" --paginate \
+            --jq ".[] | select(.merged_at != null and .head.repo.full_name == \"$REPO\") | [.head.ref, .head.sha, .number] | @tsv")
+          deleted=0 failed=0
+          while IFS=$'\t' read -r ref sha pr; do
+            [ -n "$ref" ] && [ "$deleted" -lt "$MAX" ] || continue
+            case "$ref" in "$default"|gh-pages|release/*) continue ;; esac
+            now=$(git ls-remote origin "refs/heads/$ref" | cut -f1)
+            [ -n "$now" ] || continue   # already gone
+            if [ "$now" != "$sha" ]; then echo "keep $ref: new commits since #$pr"; continue; fi
+            if [ "$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="${REPO%%/*}:$ref" --jq length)" != 0 ]; then echo "keep $ref: open PR"; continue; fi
+            if [ "$DRY_RUN" = true ]; then echo "would delete $ref (#$pr)"; continue; fi
+            # The lease makes the delete fail if anything was pushed to the branch after its merge.
+            if git push --quiet --force-with-lease="refs/heads/$ref:$sha" origin ":refs/heads/$ref" 2>/dev/null; then
+              echo "deleted $ref (merged in #$pr)"; deleted=$((deleted + 1))
+            elif [ "$(git ls-remote origin "refs/heads/$ref" | cut -f1)" != "$sha" ]; then
+              echo "keep $ref: pushed to while pruning"
+            else
+              echo "::error::could not delete $ref"; failed=$((failed + 1))
+            fi
+          done <<< "$merged"
+          echo "deleted $deleted, failed $failed"
+          [ "$failed" = 0 ]
